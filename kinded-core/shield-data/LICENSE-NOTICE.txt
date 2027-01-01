@@ -1,0 +1,8 @@
+EasyList and EasyPrivacy derived rule data and cosmetic selectors
+Source: The EasyList authors (https://easylist.to/)
+License: Creative Commons Attribution-ShareAlike 3.0 Unported or later, https://creativecommons.org/licenses/by-sa/3.0/
+Source license terms: https://easylist.to/pages/licence.html
+Changes: conservative ABP-to-DNR conversion, selected static-rule subset, simple cosmetic selectors. Exact versions and SHA256 hashes in provenance.json. Data derivatives retain CC BY-SA 3.0-or-later. Kinded application code is separate.
+
+The Block List Project: https://github.com/blocklistproject/Lists
+Clean web and threat data are derived from the pinned domain lists recorded in clean-provenance.json and threat-provenance.json. The retrieved list headers state MIT; the repository LICENSE is the Unlicense (included verbatim in LICENSE-BLOCKLISTPROJECT.txt). Preserve both upstream statements and attribution; Both upstream license notices (MIT list header and Unlicense repository notice) are included verbatim in LICENSE-BLOCKLISTPROJECT.txt.

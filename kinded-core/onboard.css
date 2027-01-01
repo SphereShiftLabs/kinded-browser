@@ -1,0 +1,58 @@
+/* Kinded Browser first-run journey (Nov 17, 2026). Night → dawn → a light Kinded world. --obp = how far you've travelled (0..1). */
+#welcome.journey{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#05080f;color:#f6efe2;overflow:hidden;box-shadow:none;touch-action:none;overscroll-behavior:none}
+#welcome.journey::backdrop{background:#05080f}
+#welcome.journey .welcome-sky{display:none}
+.ob-bg,.ob-bg>div,#ob-sky,.ob-words{position:absolute;inset:0;pointer-events:none}
+.ob-night{background:radial-gradient(90% 60% at 50% 110%,rgba(120,30,30,.35),transparent 60%),linear-gradient(#03050b,#0a1220 60%,#140f16)}
+.ob-dawn{opacity:calc(var(--obp,0) * 1.9 - .35);background:radial-gradient(130% 75% at 50% 112%,rgba(255,190,100,.75),rgba(255,140,80,.25) 40%,transparent 66%),linear-gradient(#07101c,#1a2633 45%,#4a3a34 80%,#8a5a3c)}
+.ob-daylight{opacity:calc((var(--obp,0) - .74) * 6);background:radial-gradient(80% 60% at 50% 100%,#fff3dc,transparent 70%),linear-gradient(#f7efe2,#fdf6ea 60%,#ffeedd)}
+#ob-sky{width:100%;height:100%;display:block}
+.ob-words span{position:absolute;left:50%;top:50%;font:italic 16px Georgia,serif;color:#ff8b7a;white-space:nowrap;will-change:transform,opacity;transition:color .6s,filter .3s}
+.ob-words span.kind{color:#ffd99a;text-shadow:0 0 12px rgba(255,200,120,.45)}.ob-words span.blur{filter:blur(6px)}
+#welcome-form{position:absolute;inset:0;margin:0}
+.ob-step{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px 110px;will-change:transform,opacity,filter;opacity:0}
+.ob-step>*{max-width:640px}
+.ob-step .mark.big{color:#ffd99a;width:60px;height:60px;font-size:64px;margin-bottom:12px;text-shadow:0 0 30px rgba(255,200,120,.6)}
+.ob-eyebrow{color:#ffc978;letter-spacing:.18em;text-transform:uppercase;font-size:11px;margin:0 0 12px}
+#welcome.journey h1{font:400 clamp(48px,9vw,96px)/1.02 Georgia,serif;letter-spacing:-2px;margin:0 0 16px;color:#fff7e8;text-shadow:0 0 40px rgba(255,190,110,.3)}
+#welcome.journey h1 em{color:#ffd99a}
+#welcome.journey h2{font:400 clamp(34px,6vw,64px)/1.08 Georgia,serif;margin:0 0 16px;color:#fff7e8}
+.ob-sub{font-size:16px;line-height:1.7;color:#d9cfbf;margin:8px auto 0}
+.ob-cue{margin-top:36px;font-size:14px;color:#c9c0b2;animation:obfloat 2.6s ease-in-out infinite}
+@keyframes obfloat{50%{transform:translateY(-8px)}}
+.ob-age{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px;border-radius:16px;padding:4px;transition:box-shadow .3s}
+.ob-age.ask{box-shadow:0 0 0 2px #ffc978,0 0 30px rgba(255,200,120,.4)}
+.ob-age button{min-width:170px;padding:18px 26px;border-radius:14px;border:1px solid rgba(255,230,190,.3);background:rgba(10,16,24,.45);color:#fff3da;font:22px Georgia,serif;backdrop-filter:blur(6px)}
+.ob-age button:hover{background:rgba(255,201,120,.14)}
+.ob-age button[aria-pressed=true]{background:linear-gradient(135deg,#ffd58a,#ff9f68);color:#2a1606;border-color:transparent}
+.ob-hidden{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none}
+#welcome.journey #welcome-name{max-width:420px;width:100%;margin:10px auto 0;text-align:center;font:22px Georgia,serif;padding:16px;border-radius:14px;border:1px solid rgba(255,230,190,.3);background:rgba(10,16,24,.45);color:#fff3da}
+#welcome.journey #welcome-name::placeholder{color:#a99f92}
+.ob-link{color:#ffc978;text-decoration:underline;padding:0 4px;background:none}
+.ob-promise{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.ob-promise li{font:italic 21px Georgia,serif}.ob-promise li::before{content:'✧ ';color:#ffc978}
+#welcome.journey .ob-go{width:auto;margin:18px 0 10px;padding:16px 30px;font-size:17px;border:0;border-radius:14px;background:linear-gradient(135deg,#ffd58a,#ff9f68);color:#2a1606;box-shadow:0 0 40px rgba(255,190,110,.35)}
+.ob-nav{position:absolute;left:0;right:0;bottom:22px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:2}
+.ob-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,230,190,.3);background:rgba(10,16,24,.45);color:#fff3da;font-size:18px}
+.ob-nav button:disabled{opacity:.3}.ob-nav button[hidden]{visibility:hidden;display:block}
+.ob-dots{display:flex;gap:8px}.ob-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,230,190,.35)}.ob-dots i.on{background:#ffc978;box-shadow:0 0 10px #ffc978}
+/* the light end */
+#welcome.ob-day{color:#1f2b2c}
+#welcome.ob-day h2{color:#1d2628;text-shadow:none}#welcome.ob-day .ob-sub{color:#5a5248}#welcome.ob-day .ob-eyebrow{color:#a8661c}
+#welcome.ob-day .ob-promise li{color:#2c2a26}#welcome.ob-day .ob-nav button{color:#2c2a26;background:rgba(255,255,255,.6);border-color:rgba(0,0,0,.12)}
+#welcome.ob-day .ob-dots i{background:rgba(0,0,0,.18)}#welcome.ob-day .ob-dots i.on{background:#a8661c;box-shadow:none}
+#welcome.ob-day #welcome-name{background:rgba(255,255,255,.7);color:#1f2b2c;border-color:rgba(0,0,0,.15)}
+@media (prefers-reduced-motion:reduce){.ob-cue{animation:none}}
+.mobile #welcome.journey h1{font-size:52px}.mobile #welcome.journey h2{font-size:36px}.mobile .ob-age button{min-width:140px;padding:14px 18px}
+body:has(#welcome[open]){overflow:hidden}
+/* Worlds (Nov 17): three.js scene replaces the dot sky */
+#ob-world{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.ob-words{display:none}
+#ob-world[data-engine=none] ~ .ob-words{display:block}
+#ob-world[data-engine=none] ~ .ob-worlds{display:none}
+.ob-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 55% at 50% 50%,rgba(4,7,13,.6),rgba(4,7,13,0) 75%)}
+#welcome.ob-day .ob-veil{background:radial-gradient(65% 60% at 50% 40%,rgba(252,246,236,.25),rgba(252,246,236,0) 80%)}
+.ob-worlds{position:absolute;top:16px;right:16px;z-index:3;display:flex;gap:4px;padding:4px;border:1px solid rgba(255,230,190,.25);border-radius:999px;background:rgba(10,16,24,.5)}
+.ob-worlds button{border:0;background:none;color:#f6efe2;border-radius:999px;padding:6px 12px;font-size:12px}
+.ob-worlds button[aria-pressed=true]{background:rgba(255,201,120,.22)}
+#welcome.ob-day .ob-worlds{background:rgba(255,255,255,.6)}#welcome.ob-day .ob-worlds button{color:#1f2b2c}

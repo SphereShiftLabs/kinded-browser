@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "Kinded Midnight",
+  "version": "1.1",
+  "theme": {
+    "colors": {
+      "frame": [
+        27,
+        29,
+        34
+      ],
+      "frame_inactive": [
+        27,
+        29,
+        34
+      ],
+      "toolbar": [
+        27,
+        29,
+        34
+      ],
+      "tab_text": [
+        244,
+        240,
+        230
+      ],
+      "tab_background_text": [
+        175,
+        176,
+        179
+      ],
+      "bookmark_text": [
+        228,
+        225,
+        217
+      ],
+      "toolbar_button_icon": [
+        224,
+        203,
+        161
+      ],
+      "omnibox_background": [
+        12,
+        13,
+        16
+      ],
+      "omnibox_text": [
+        242,
+        238,
+        227
+      ],
+      "ntp_background": [
+        27,
+        29,
+        34
+      ],
+      "ntp_text": [
+        240,
+        235,
+        224
+      ],
+      "ntp_link": [
+        220,
+        193,
+        142
+      ]
+    }
+  }
+}

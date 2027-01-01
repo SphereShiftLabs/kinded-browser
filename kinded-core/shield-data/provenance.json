@@ -1,0 +1,55 @@
+{
+  "source": [
+    {
+      "name": "easylist",
+      "url": "https://easylist.to/easylist/easylist.txt",
+      "sha256": "0847d6e0289f90b6ed9a764a8398bc823717a4ecce5f80a721c2f13d9318585f",
+      "version": "202611260141",
+      "license": "CC-BY-SA-3.0-or-later",
+      "attribution": "The EasyList authors (https://easylist.to/)"
+    },
+    {
+      "name": "easyprivacy",
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "sha256": "9550f388a4f286f4982ca516de753cdabb5a1ba53eb88adf136aa636aede46e6",
+      "version": "202611260142",
+      "license": "CC-BY-SA-3.0-or-later",
+      "attribution": "The EasyList authors (https://easylist.to/)"
+    }
+  ],
+  "rulesets": [
+    {
+      "id": "easylist",
+      "path": "shield-data/easylist.json",
+      "converted": 49039,
+      "active": 15000,
+      "excludedByBudget": 34039,
+      "sha256": "b8cde0876c9db64b3d4320876d26200efae438aae7ab07dea67f3da3987c4a1d"
+    },
+    {
+      "id": "easyprivacy",
+      "path": "shield-data/easyprivacy.json",
+      "converted": 53618,
+      "active": 15000,
+      "excludedByBudget": 38618,
+      "sha256": "cb2392f6402a3c352cd88e3d4958948956a875f9e3c6ba2a701ca10dd835a18b"
+    }
+  ],
+  "cosmetic": 12825,
+  "skipped": {
+    "easylist": {
+      "regex": 1023,
+      "unsupported-option": 3646,
+      "pattern": 8,
+      "cosmetic-unsupported": 361,
+      "cosmetic-extended": 288
+    },
+    "easyprivacy": {
+      "regex": 3135,
+      "pattern": 3,
+      "unsupported-option": 39,
+      "cosmetic-unsupported": 39
+    }
+  },
+  "cosmeticSha256": "9fdb8ca7c51ecfd25c961ecf06abb47b1fda6fe48790899378bdbf5005c7017f"
+}

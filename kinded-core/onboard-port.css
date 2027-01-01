@@ -1,0 +1,46 @@
+#welcome.journey{max-width:none;max-height:none;box-sizing:border-box}
+#journey-progress{position:absolute;bottom:76px;left:50%;transform:translateX(-50%);z-index:4;font-size:12px;color:#dbc8ad;text-align:center;max-width:95%;pointer-events:none}
+#welcome.ob-day #journey-progress{color:#5b4a36}
+#journey-exit{position:absolute;top:18px;left:18px;color:#f6efe2;background:#1a2639aa;border:1px solid #8c91a4;z-index:4;border-radius:999px}
+#welcome.ob-day #journey-exit{background:#fff9;color:#222}
+#journey-error{position:absolute;bottom:112px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;background:#28201c;color:#fff5db;border:1px solid #ca9e70;padding:10px 14px;border-radius:10px;z-index:5}
+#welcome.journey :focus-visible{outline:3px solid #fdbb69;outline-offset:4px}
+#welcome.ob-day :focus-visible{outline-color:#64503c}
+@media(max-height:520px){.ob-step{padding:60px 18px 95px;overflow-y:auto}.ob-step h2{font-size:30px!important}.ob-sub{font-size:13px}.ob-promise li{font-size:15px}}
+@media(max-width:540px){.ob-step{padding:65px 16px 100px}.ob-sub{font-size:14px}#welcome.journey h2{font-size:34px}.ob-worlds{top:12px;right:8px}.ob-worlds button{padding:6px 8px}.ob-age button{min-width:120px;padding:12px 18px;font-size:18px}}
+@media(prefers-reduced-motion:reduce){.ob-step,.ob-words span,.ob-cue{transition:none!important;animation:none!important}}
+
+/* Keep text readable against the changing 3D scene. */
+#welcome.ob-day .ob-sub,#welcome.ob-day .ob-promise{background:rgba(255,249,237,.91);border-radius:12px;padding:7px 14px;color:#40372c}
+#welcome.ob-day #journey-progress{background:#fff7e8e8;border:1px solid #c9b89b;border-radius:999px;padding:5px 12px;color:#473829}
+#welcome [hidden]:not(#ob-next){display:none!important}#ob-world[hidden]{display:none!important}
+#graphics-status{position:absolute;top:66px;left:50%;transform:translateX(-50%);z-index:5;max-width:90%;width:max-content;background:#14243c;color:#fff5e8;padding:7px 12px;border-radius:10px;font-size:12px;text-align:center}
+#graphics-status button{color:#ffd58a;text-decoration:underline;padding:4px 8px}
+@media(max-width:540px){#graphics-status{top:56px}#welcome.ob-day .ob-sub{padding:5px 8px}}
+
+/* Welcome screen reference: a quiet, full-window Kinded landing page. */
+.welcome-site-nav{position:absolute;z-index:6;top:0;left:0;right:0;min-height:52px;display:flex;align-items:center;gap:24px;padding:0 20px;border-bottom:1px solid rgba(226,225,220,.14);background:linear-gradient(180deg,rgba(8,11,16,.9),rgba(8,11,16,.53));backdrop-filter:blur(12px)}
+.welcome-k{flex:0 0 auto;color:#d9c08d;text-decoration:none;font:700 28px Georgia,serif;line-height:1}
+.welcome-nav-links{display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}.welcome-nav-links::-webkit-scrollbar{display:none}
+.welcome-nav-links a,.welcome-nav-links button{white-space:nowrap;border:0;border-radius:6px;padding:9px 11px;background:transparent;color:#d4d6d9;text-decoration:none;font:12px system-ui,sans-serif;cursor:pointer}
+.welcome-nav-links a:hover,.welcome-nav-links button:hover{background:rgba(255,255,255,.1);color:#fff}.welcome-nav-links [aria-current=page]{background:rgba(255,255,255,.11);color:#f6e5bd}
+#welcome.journey .ob-step[data-step=hello]{padding:70px 24px 104px;justify-content:center;transform:translateY(18px)}
+#welcome.journey .ob-step[data-step=hello] .mark.big{width:auto;height:auto;margin:0 0 7px;font:700 48px/1 Georgia,serif;text-shadow:0 0 28px rgba(255,200,120,.35)}
+#welcome.journey .ob-step[data-step=hello] h1{white-space:nowrap;font-size:clamp(45px,6vw,72px);letter-spacing:-1.8px;margin:0 0 4px}
+#welcome.journey .ob-step[data-step=hello] .ob-sub{font-size:18px;margin:0 auto}
+#welcome.journey .ob-step[data-step=hello] .ob-worlds{position:static;z-index:auto;margin:30px 0 0;padding:4px;gap:2px;border-color:rgba(226,225,220,.2);background:rgba(20,26,34,.67);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+#welcome.journey .ob-step[data-step=hello] .ob-worlds button{min-width:102px;padding:9px 18px;color:#d0d1d4;font-size:14px}
+#welcome.journey .ob-step[data-step=hello] .ob-worlds button[aria-pressed=true]{background:rgba(202,209,220,.18);color:#fff}
+.ob-chapters{margin:9px 0 0;color:#aeb0b4;font-size:12px}.ob-chapters span{padding:0 5px;color:#777c83}
+.ob-hero-actions{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:28px}
+#welcome.journey .ob-hero-actions button{border-radius:8px;padding:10px 16px;font:14px system-ui,sans-serif}
+#welcome.journey .ob-hero-actions #ob-begin{background:rgba(190,161,112,.18);border:1px solid #bca77c;color:#f4e6c9}
+#welcome.journey .ob-hero-actions #ob-begin:hover{background:rgba(190,161,112,.3)}
+#welcome.journey .ob-hero-actions .ob-explore{border:1px solid transparent;background:transparent;color:#c6c7ca}
+#welcome.journey .ob-hero-actions .ob-explore:hover{color:white;background:rgba(255,255,255,.08)}
+.welcome-footer{position:absolute;z-index:6;bottom:0;left:0;right:0;min-height:35px;display:flex;justify-content:center;align-items:center;gap:7px;padding:5px 12px;border-top:1px solid rgba(226,225,220,.13);background:rgba(9,12,17,.72);color:#b8b7b4;font-size:12px;text-align:center}
+.welcome-footer span{color:#7c7e83}
+#welcome.journey[data-stage=hello] #journey-progress{display:none}
+#welcome.journey[data-stage=hello] .ob-nav{display:none}
+@media(max-width:700px){.welcome-site-nav{gap:12px;padding:0 10px}.welcome-nav-links a,.welcome-nav-links button{padding:8px 9px;font-size:11px}.welcome-k{font-size:25px}#welcome.journey .ob-step[data-step=hello]{padding:60px 14px 75px;transform:translateY(8px)}#welcome.journey .ob-step[data-step=hello] h1{font-size:clamp(38px,9vw,56px);white-space:normal;line-height:1.08}#welcome.journey .ob-step[data-step=hello] .ob-sub{font-size:15px}.welcome-footer{font-size:10px;gap:4px;line-height:1.35;flex-wrap:wrap;min-height:32px;padding:6px 8px}.ob-hero-actions{margin-top:22px;gap:8px}.ob-chapters{font-size:10px}}
+@media(max-width:390px){#welcome.journey .ob-step[data-step=hello] .ob-worlds button{min-width:82px;padding:8px 12px}.welcome-footer{font-size:9px}}

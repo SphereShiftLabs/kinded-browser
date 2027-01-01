@@ -1,0 +1,31 @@
+# J137 Pass 06 — Kid Mode implementation and release hold
+
+Status 2026-11-27: PARTIAL. No child-safety or bypass-resistance certification. Adult preview remains available; under-18 acceptance remains disabled. No production policy, child account, installer, signing key or publication has been created.
+
+## Verified
+
+- 06.01 (fb55ee5): administrator-owned Windows registry policy transaction, exact HTTPS website allowlist, native permission denial, conflict refusal, interrupted repair, and durable administrator-only receipt. Disposable standard Windows account and real stable Chromium: approved website renders, unrelated and unapproved subdomain blocked before network. Test accounts, profiles and policies removed.
+- 06.02 (163e204): parent PIN with salted PBKDF2-SHA256, rotation and persistent retry throttle, administrator-operated allowlist menu; actual Windows managed storage forces all 16 static Shield rulesets, rejects disabling protected settings and fails closed on loss of managed configuration after restart. Adult preferences remain intact. Supplementary DNR request-domain matching includes subdomains; exact native navigation uses the Windows policy. Parent changes use a separately elevated, trusted Windows helper, not a privileged extension/web bridge.
+- 06.03 partial: real standard-account native incognito refusal, download blocking, disabled extension developer mode, remote-debugging refusal; BrowserAddPersonEnabled, Google SafeSearch and YouTube Restricted Mode reported mandatory/OK. Pass 05 tested actual search redirects and strict YouTube header with loopback fixtures. Private Kinded extension automatic installation/non-removability and actual add-person UI prevention still require qualification. HeadlessMode=2 was added; the browser emitted the administrator refusal diagnostic but the test returned fixture DOM for an unapproved destination (PID 15252, exit 1). This is a failed security test, not a pass. DefaultSearchProviderEnabled was reported ignored on this workgroup test machine; no disabled-search-provider claim.
+- 06.04 partial: standard account cannot alter native policy or read administrator PIN receipt; inherited Program Files ACL test demonstrated read allowed and overwrite/delete/create denied, actual disposable user, PID 19108 exit 0. Read-only deployment audit reports not-ready on this machine. No OS application-control or network-level bypass-resistance qualification performed.
+
+## Production prerequisites and hold
+
+The supported deployment proposal is a dedicated administrator-managed Windows machine with an ordinary local standard child account, administrator-owned signed installation, stable signed Kinded CRX, private authenticated HTTPS update manifest, qualified managed extension installation, and independently enforced application and network controls. No production approval descriptor has been created. The source checkout is not an installation location. The activation helper deliberately refuses Apply until the failed bypass-resistance test and managed-extension qualification are resolved. Do not remove the hold merely because the registry rows show Mandatory/OK.
+
+Chromium's off-store extension force-install on Windows requires a supported managed environment (Microsoft AD/Azure AD or Chrome Enterprise enrollment per upstream policy; this proposal restricts initial qualification to AD). SnuggyPants is workgroup joined, not AD managed. Administrator elevation alone does not satisfy that condition. A private test environment is needed; alternatively the owner could explicitly approve a revised future deployment path. No public Chrome Web Store publication is authorized.
+
+- Upstream extension force-install policy: https://chromeenterprise.google/policies/extension-install-forcelist/
+- Upstream HeadlessMode policy definition: https://chromium.googlesource.com/chromium/src/+/376fc41e87a058f7a7b300b0ec3a4982b4ec0960/components/policy/resources/templates/policy_definitions/Miscellaneous/HeadlessMode.yaml
+
+Application-control collection enforcement and AppIdentity service checks are preliminary only, not evidence of actual alternate-browser/portable-client denial. A separately managed, independently verified network allowlist is required if the browser itself can return unapproved content through another execution mode. Validate permitted sites, denied sites, redirects, alternative executables and direct network clients in the dedicated environment. AppLocker rules alone cannot be presumed to constrain command-line arguments. Do not alter host application-control policies or join the owner's PC to a domain for testing.
+
+Before enabling child use: verify actual force-installed signed Kinded package cannot be disabled/removed, native add-profile UI, all protection switches, new profiles, headless and other browser execution modes, alternate clients and network egress, standard-user filesystem/registry rights and parent repair/removal. Keep the release hold until independent review passes. The strict one-time adult permission grant requirement from D7 remains unqualified; child permissions are denied instead. Passes 11 and 12 contain stable extension packaging and signed installation dependencies; completing those out of order or moving this qualification gate requires explicit owner authorization.
+
+## Test commands
+
+From an elevated administrator PowerShell on a disposable test machine only (native test temporarily writes the HKLM Chromium policy root; refuses any existing root and running Chromium): kid-policy-smoke.ps1; kid-native-smoke.ps1 -ConfirmTemporaryHostTest; kid-managed-smoke.cjs (Node); kid-deployment-audit-smoke.ps1. The headless probe currently fails and must stay a failing test until fixed. The deployment audit is read-only. Do not run these on a production child system.
+
+## D9 closure (2026-11-27)
+
+Joe chose to close Pass 06 with Kid Mode kept locked. This is an acceptance of the partial evidence, not a security pass. Every item under "Before enabling child use" above is still required and is now owned by Passes 11-12 on a dedicated managed test machine. The release hold, the failing headless test and the disabled under-18 acceptance all stay exactly as they are.

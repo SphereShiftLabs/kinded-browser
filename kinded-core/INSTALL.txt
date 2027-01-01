@@ -1,0 +1,9 @@
+Kinded Browser for Windows
+
+This folder contains Kinded Browser's built-in core module (kinded-core). Start Kinded from Kinded.exe or its Windows shortcut so it uses your Kinded Browser profile.
+
+Use the Kinded menu to open Settings, turn phrase changes on or off, and choose whether to reveal the original wording. The Kinded comments switch is separate. It applies across supported discussions. When comment marks are unavailable, the page shows everyone.
+
+This build is for adults. A Kinded mark means the comment matched a fingerprint. It does not verify the author or certify the content. Phrase changes can miss context. Check the original before relying on a quotation.
+
+Remove Kinded in Windows Settings under Apps. Your browser profile stays on this computer.

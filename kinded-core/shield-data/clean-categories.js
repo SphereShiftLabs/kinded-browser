@@ -1,0 +1,1 @@
+globalThis.KindedCleanCategories={"categories":["porn","gambling","alcohol","tobacco","drugs"],"labels":{"porn":"Adult content","gambling":"Gambling","alcohol":"Alcohol","tobacco":"Smoking & vaping","drugs":"Drugs"}};

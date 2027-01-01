@@ -1,0 +1,10 @@
+html:not([data-kinder-ready]) shreddit-comment [slot="comment"],
+html:not([data-kinder-ready]) [id^="comment-rtjson-content-"],
+html:not([data-kinder-ready]) .thing.comment .usertext-body .md,
+html:not([data-kinder-ready]) .Comment .RichTextJSON-root,
+html:not([data-kinder-ready]) [data-testid="comment-content"],
+html[data-kinder-enabled] shreddit-comment [slot="comment"]:not([data-kinder-checked]),
+html[data-kinder-enabled] [id^="comment-rtjson-content-"]:not([data-kinder-checked]),
+html[data-kinder-enabled] .thing.comment .usertext-body .md:not([data-kinder-checked]),
+html[data-kinder-enabled] .Comment .RichTextJSON-root:not([data-kinder-checked]),
+html[data-kinder-enabled] [data-testid="comment-content"]:not([data-kinder-checked]) {visibility:hidden!important}

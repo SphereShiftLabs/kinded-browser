@@ -1,0 +1,252 @@
+{
+  "manifest_version": 3,
+  "name": "Kinded — SphereShift Labs Beta",
+  "version": "0.6.16",
+  "incognito": "not_allowed",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqfZDiqHtbL68iYknJHlZ3kdQQjyPR3vN8sjHE/o0snGzjUKALQBYu1ZYkwJDmApRMVUb0FqZ3BrRH4c++tXk5QiRgaIA8i4QbcIsboy7rEUJVqaAYL8vj8ougpFdDqat2CPFXMVx38pW/qvzOcqZMVOHk0Rj0SdwxLABFdXJfS6wsO7/VpKnQDiNoxn7X1ahSzMja16gsFPaUjuGchaByXRCA68hgcntYpPX+85nh1sPu0tLXHMnosvVRLE+d4ba+6g0lAZtu4Llw/c/ciG4sPKDQAivNI57O+oJkE9+egFnyDjJMIfjPLw7uEEAFHHgFGky8Tpi3H2xjYcHNZmEmQIDAQAB",
+  "description": "See kinder wording and filter supported discussions by Kinded comment marks. Phrase matching happens on your device.",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "alarms",
+    "bookmarks",
+    "sidePanel",
+    "tabs",
+    "tabGroups",
+    "sessions",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "history"
+  ],
+  "background": {
+    "service_worker": "kinded-start16.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Kinded",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {"matches":["https://sphereshiftlabs.com/NameOurHome/*"],"js":["solar-start.js"],"run_at":"document_idle"},
+    {"matches":["https://sphereshiftlabs.com/orbits/*"],"js":["launch-welcome.js"],"run_at":"document_idle"},
+    {
+      "matches": [
+        "https://sphereshiftlabs.com/?embed=1*"
+      ],
+      "all_frames": true,
+      "js": [
+        "page-data.js",
+        "sphere-search.js"
+      ],
+      "css": [
+        "sphere-search.css"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.reddit.com/*",
+        "https://old.reddit.com/*",
+        "https://new.reddit.com/*",
+        "https://reddit.com/*"
+      ],
+      "js": [
+        "page-data.js",
+        "engine.js",
+        "catalog.js",
+        "mine.js",
+        "reader.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "page-data.js",
+        "shared.js",
+        "lightbar-launcher.js",
+        "kind-words.js",
+        "swaps.js",
+        "page-tools.js",
+        "shield-data/cosmetic-data.js",
+        "kid-page-policy.js",
+        "shield-cosmetic.js",
+        "scam-guard.js"
+      ],
+      "css": [
+        "kinded.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "page-data.js",
+        "mark-core.js",
+        "mark-page.js",
+        "view-page.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "https://www.reddit.com/*",
+        "https://old.reddit.com/*",
+        "https://new.reddit.com/*",
+        "https://reddit.com/*"
+      ],
+      "js": [
+        "reddit-social.js",
+        "reddit-social-boot.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "chrome_settings_overrides": {
+    
+    "search_provider": {
+      "name": "Kinded Search",
+      "keyword": "kinded",
+      "search_url": "https://sphereshiftlabs.com/start/?q={searchTerms}",
+      "favicon_url": "https://sphereshiftlabs.com/favicon.ico",
+      "encoding": "UTF-8",
+      "is_default": true
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "host_permissions": [
+    "https://sphereshiftlabs.com/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "side_panel": {
+    "default_path": "sidecar.html"
+  },
+  "commands": {
+    "open-lightbar": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Open Kinded Lightbar"
+    }
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "easylist",
+        "enabled": true,
+        "path": "shield-data/easylist.json"
+      },
+      {
+        "id": "easyprivacy",
+        "enabled": true,
+        "path": "shield-data/easyprivacy.json"
+      },
+      {
+        "id": "clean_porn",
+        "enabled": true,
+        "path": "shield-data/clean-porn.json"
+      },
+      {
+        "id": "clean_gambling",
+        "enabled": true,
+        "path": "shield-data/clean-gambling.json"
+      },
+      {
+        "id": "clean_alcohol",
+        "enabled": true,
+        "path": "shield-data/clean-alcohol.json"
+      },
+      {
+        "id": "clean_tobacco",
+        "enabled": true,
+        "path": "shield-data/clean-tobacco.json"
+      },
+      {
+        "id": "clean_drugs",
+        "enabled": true,
+        "path": "shield-data/clean-drugs.json"
+      },
+      {
+        "id": "threat_phishing",
+        "enabled": true,
+        "path": "shield-data/threat-phishing.json"
+      },
+      {
+        "id": "threat_scam",
+        "enabled": true,
+        "path": "shield-data/threat-scam.json"
+      },
+      {
+        "id": "safe_search",
+        "enabled": true,
+        "path": "shield-data/safe-search.json"
+      },
+      {
+        "id": "threat_malware_1",
+        "enabled": true,
+        "path": "shield-data/threat-malware-1.json"
+      },
+      {
+        "id": "threat_malware_2",
+        "enabled": true,
+        "path": "shield-data/threat-malware-2.json"
+      },
+      {
+        "id": "threat_malware_3",
+        "enabled": true,
+        "path": "shield-data/threat-malware-3.json"
+      },
+      {
+        "id": "threat_malware_4",
+        "enabled": true,
+        "path": "shield-data/threat-malware-4.json"
+      },
+      {
+        "id": "threat_malware_5",
+        "enabled": true,
+        "path": "shield-data/threat-malware-5.json"
+      },
+      {
+        "id": "threat_malware_6",
+        "enabled": true,
+        "path": "shield-data/threat-malware-6.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html",
+        "blocked.css"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "storage": {
+    "managed_schema": "kid-managed-schema.json"
+  }
+}

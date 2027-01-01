@@ -1,0 +1,2 @@
+'use strict';
+(()=>{const dnr=chrome.declarativeNetRequest,ids=chrome.runtime.getManifest().declarative_net_request.rule_resources.filter(x=>x.id.startsWith('threat_')).map(x=>x.id);async function setThreats(on){const enabled=await dnr.getEnabledRulesets();await dnr.updateEnabledRulesets({enableRulesetIds:on?ids.filter(x=>!enabled.includes(x)):[],disableRulesetIds:on?[]:ids.filter(x=>enabled.includes(x))})}async function reconcile(){await setThreats((await KindedPrefs.get()).tools.scamGuard)}globalThis.KindedThreat={setThreats,reconcile};})();

@@ -1,0 +1,77 @@
+{
+  "format": "kinded-shield-source-v1",
+  "sources": [
+    {
+      "file": "easylist.txt",
+      "url": "https://easylist.to/easylist/easylist.txt",
+      "sha256": "0847d6e0289f90b6ed9a764a8398bc823717a4ecce5f80a721c2f13d9318585f",
+      "bytes": 2074674,
+      "license": "CC-BY-SA-3.0-or-later",
+      "attribution": "The EasyList authors (https://easylist.to/)",
+      "sourceVersion": "202611260141"
+    },
+    {
+      "file": "easyprivacy.txt",
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "sha256": "9550f388a4f286f4982ca516de753cdabb5a1ba53eb88adf136aa636aede46e6",
+      "bytes": 1522637,
+      "license": "CC-BY-SA-3.0-or-later",
+      "attribution": "The EasyList authors (https://easylist.to/)",
+      "sourceVersion": "202611260142"
+    },
+    {
+      "file": "porn-nl.txt",
+      "url": "https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/porn-nl.txt",
+      "sha256": "5e876678921406025032ac6fa9908cfce98216f6af0f7c0cd8e74a334b232dd4",
+      "bytes": 18467911,
+      "license": "MIT (list header); repository Unlicense",
+      "attribution": "The Block List Project",
+      "sourceVersion": "2026-07-18 01:36:51 UTC"
+    },
+    {
+      "file": "gambling-nl.txt",
+      "url": "https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/gambling-nl.txt",
+      "sha256": "25a78dfe5f68dded2f52e8c6eb711a6693750d8bc7bde750ecc6044b04c66888",
+      "bytes": 4479130,
+      "license": "MIT (list header); repository Unlicense",
+      "attribution": "The Block List Project",
+      "sourceVersion": "2026-07-06 00:51:35 UTC"
+    },
+    {
+      "file": "drugs-nl.txt",
+      "url": "https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/drugs-nl.txt",
+      "sha256": "5d129e455d107da1cefb899bcd6601ec96ac31fd7bdc58175f235799fb0fa462",
+      "bytes": 491184,
+      "license": "MIT (list header); repository Unlicense",
+      "attribution": "The Block List Project",
+      "sourceVersion": "2026-07-06 00:40:19 UTC"
+    },
+    {
+      "file": "phishing-nl.txt",
+      "url": "https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/phishing-nl.txt",
+      "sha256": "fe48504cad11b592353e4f4412826967e109e28a4de1266202543481e4c7e967",
+      "bytes": 4164418,
+      "license": "MIT (list header); repository Unlicense",
+      "attribution": "The Block List Project",
+      "sourceVersion": "2026-07-06 00:40:29 UTC"
+    },
+    {
+      "file": "malware-nl.txt",
+      "url": "https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/malware-nl.txt",
+      "sha256": "58e8dfc48ef78cff61c925f6e49f9989a7b609afd9d2330d86b4cba90641b90b",
+      "bytes": 50910539,
+      "license": "MIT (list header); repository Unlicense",
+      "attribution": "The Block List Project",
+      "sourceVersion": "2026-07-18 23:57:34 UTC"
+    },
+    {
+      "file": "scam-nl.txt",
+      "url": "https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/scam-nl.txt",
+      "sha256": "3afe134239341c6fd68d62f8656f744f6a02e9f35c935a1cec9bc46c4690fade",
+      "bytes": 155461,
+      "license": "MIT (list header); repository Unlicense",
+      "attribution": "The Block List Project",
+      "sourceVersion": "2026-07-18 01:33:08 UTC"
+    }
+  ]
+}

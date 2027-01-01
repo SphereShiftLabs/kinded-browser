@@ -1,0 +1,38 @@
+{
+  "homepage": "https://sphereshiftlabs.com/",
+  "homepage_is_newtabpage": false,
+  "browser": {
+    "show_home_button": true
+  },
+  "signin": {
+    "allowed": false,
+    "allowed_on_next_startup": false
+  },
+  "download": {
+    "prompt_for_download": true
+  },
+  "profile": {
+    "default_content_setting_values": {
+      "geolocation": 3,
+      "notifications": 3,
+      "media_stream_mic": 3,
+      "media_stream_camera": 3,
+      "clipboard": 3,
+      "sensors": 2
+    }
+  },
+  "distribution": {
+    "skip_first_run_ui": true,
+    "import_history": false,
+    "import_bookmarks": false,
+    "import_home_page": false,
+    "import_search_engine": false,
+    "import_saved_passwords": false,
+    "do_not_create_desktop_shortcut": true,
+    "do_not_create_quick_launch_shortcut": true,
+    "do_not_create_taskbar_shortcut": true
+  },
+  "first_run_tabs": [
+    "http://new_tab_page"
+  ]
+}

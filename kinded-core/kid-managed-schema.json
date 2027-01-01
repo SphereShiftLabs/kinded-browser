@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "KidModeEnabled": {
+      "type": "integer"
+    },
+    "KidAllowedHostsJson": {
+      "type": "string"
+    }
+  }
+}

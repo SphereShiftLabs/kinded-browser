@@ -1,0 +1,12 @@
+/* Styles for the retained first-use mission dialog. */
+#first-vision{width:min(620px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;border:1px solid #425877;border-radius:20px;background:#0b1b34;color:#eff7ff;padding:32px;box-shadow:0 22px 75px #09132288}
+#first-vision::backdrop{background:#081020bb;backdrop-filter:blur(5px)}
+#first-vision .vision{position:relative}#first-vision .eyebrow{color:#ffcc99;text-transform:uppercase;letter-spacing:1.6px;display:block;margin:12px 0}
+#first-vision h2{font:40px/1.12 Georgia,serif;margin:12px 0 16px}#first-vision h2 em{color:#ffd2a0}
+#first-vision p{line-height:1.6;margin:12px 0;color:#d2e0f2}#first-vision .small{font-size:12px;color:#bdcbe1}
+#first-vision #dismiss{position:absolute;top:-16px;right:-16px;color:white;border:1px solid #657d9d;border-radius:50%;width:34px;height:34px;padding:0;font-size:21px}
+#first-vision .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+#first-vision .actions button{background:#f4bd82;color:#172237;font-weight:650;border:1px solid #e9ba83;padding:10px 14px;border-radius:10px}
+#first-vision .actions button.secondary{background:#1b3457;color:#f0f6ff;border-color:#6b84a3;margin:0}
+#first-vision button:focus-visible{outline:3px solid #ffd58a;outline-offset:3px}
+@media(max-width:480px){#first-vision{padding:22px}#first-vision h2{font-size:32px}}

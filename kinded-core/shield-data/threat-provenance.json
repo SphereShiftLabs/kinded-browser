@@ -1,0 +1,87 @@
+{
+  "sources": [
+    {
+      "cat": "phishing",
+      "url": "https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/phishing-nl.txt",
+      "sha256": "fe48504cad11b592353e4f4412826967e109e28a4de1266202543481e4c7e967",
+      "license": "MIT (list header); repository Unlicense",
+      "attribution": "The Block List Project",
+      "modified": "2026-07-06 00:40:29 UTC"
+    },
+    {
+      "cat": "malware",
+      "url": "https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/malware-nl.txt",
+      "sha256": "58e8dfc48ef78cff61c925f6e49f9989a7b609afd9d2330d86b4cba90641b90b",
+      "license": "MIT (list header); repository Unlicense",
+      "attribution": "The Block List Project",
+      "modified": "2026-07-18 23:57:34 UTC"
+    },
+    {
+      "cat": "scam",
+      "url": "https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/scam-nl.txt",
+      "sha256": "3afe134239341c6fd68d62f8656f744f6a02e9f35c935a1cec9bc46c4690fade",
+      "license": "MIT (list header); repository Unlicense",
+      "attribution": "The Block List Project",
+      "modified": "2026-07-18 01:33:08 UTC"
+    }
+  ],
+  "rulesets": [
+    {
+      "id": "threat_phishing",
+      "path": "shield-data/threat-phishing.json",
+      "domains": 190191,
+      "rules": 382,
+      "sha256": "5c85ab91666ed9c5b0f2804729f60fcf32b0f6e99dcd198167f3e4f282afd4d4"
+    },
+    {
+      "id": "threat_scam",
+      "path": "shield-data/threat-scam.json",
+      "domains": 8527,
+      "rules": 18,
+      "sha256": "441d2e3d1ba8b3acc7284d6028eaa93d9c3dc78831b34fc11451af124c55c3b9"
+    },
+    {
+      "id": "safe_search",
+      "path": "shield-data/safe-search.json",
+      "rules": 4,
+      "sha256": "7f8a9ede1b82e2cffae0e2c6b316ca5640ded0c41e6627508d2e29a5814689cf"
+    },
+    {
+      "id": "threat_malware_1",
+      "path": "shield-data/threat-malware-1.json",
+      "rules": 1000,
+      "sha256": "7c7dfa135d897592634854f924009bf0901ee7d992d4ac6bf240ba9b22157ca0"
+    },
+    {
+      "id": "threat_malware_2",
+      "path": "shield-data/threat-malware-2.json",
+      "rules": 1000,
+      "sha256": "519f663ab5b1a78010780fda3c89c14a7f323eaa77a5cde41ee6ae6f27da9d9a"
+    },
+    {
+      "id": "threat_malware_3",
+      "path": "shield-data/threat-malware-3.json",
+      "rules": 1000,
+      "sha256": "a1b231c1f77dfa490b14b9c84b1239f3d756df998189514237d5af8649fc7831"
+    },
+    {
+      "id": "threat_malware_4",
+      "path": "shield-data/threat-malware-4.json",
+      "rules": 1000,
+      "sha256": "b41e519474d487c02200ca59c30d1a96e2732e47ac52700321888feac79cd299"
+    },
+    {
+      "id": "threat_malware_5",
+      "path": "shield-data/threat-malware-5.json",
+      "rules": 1000,
+      "sha256": "dfea6098a150f2bc80e600eb2411fda7d0613cb3abc9cdb0ae1827ce2877ffa5"
+    },
+    {
+      "id": "threat_malware_6",
+      "path": "shield-data/threat-malware-6.json",
+      "rules": 312,
+      "sha256": "b3dd500060ff3fe6574fa43c721dd9aaec355f4c4c214fca1b982876a63a0f52"
+    }
+  ],
+  "malwareDomains": 2655752
+}

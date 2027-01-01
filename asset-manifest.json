@@ -1,0 +1,60 @@
+{
+    "schema":  1,
+    "assets":  [
+                   {
+                       "path":  "earth-blue-marble.png",
+                       "sha256":  "ae6214b078ed0864c96f74bcb10ae3021f6eb116f8059797efe0fa9ea8b89d35",
+                       "source":  "shared/earth-blue-marble.png"
+                   },
+                   {
+                       "path":  "earth-night-lights.png",
+                       "sha256":  "28407a1a802868852b3c232dbeaf16b5165e8200898cc7df6a2fec70708556cd",
+                       "source":  "shared/earth-night-lights.png"
+                   },
+                   {
+                       "path":  "vendor/three.webgpu.global.js",
+                       "sha256":  "9f2617497b0049d6fe62d70d99333fbcc2da3a18640ec269e6ca86d180e0a69a",
+                       "source":  "shared/vendor/three.webgpu.global.js"
+                   },
+                   {
+                       "path":  "vendor/three-LICENSE.txt",
+                       "sha256":  "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+                       "source":  "shared/vendor/three-LICENSE.txt"
+                   },
+                   {
+                       "path":  "home-hope.js",
+                       "sha256":  "b2d6a8e7c4b5c92c98f9ad393cdf625ffd2d4ba6257438a2657f7d9697f4b77b",
+                       "source":  "shared/hope.js"
+                   },
+                   {
+                       "path":  "home-electron.css",
+                       "sha256":  "d0b96edea0abf2b3970f648be95453b68649ffd78a3870d100f437fa64a150ae",
+                       "source":  "ui/style.css"
+                   },
+                   {
+                       "path":  "onboard.css",
+                       "sha256":  "94c1248340cebabf4b57c3a8a4fe3a08ac1791a40f259a74120f7aa742d55fbe",
+                       "source":  "ui/onboard.css"
+                   },
+                   {
+                       "path":  "kinded-shield.png",
+                       "sha256":  "9652bb2b5ec540634a359d2c88e1660aa9f1e49d3570294b6551ceeff50c584e"
+                   },
+                   {
+                       "path":  "icon16.png",
+                       "sha256":  "aba51562c3201683dfeb00c1ddcfbb0343ca782960a4eeaec1c449be68fe043c"
+                   },
+                   {
+                       "path":  "icon48.png",
+                       "sha256":  "2719faf0f211abf3bd188b6024edd9672403f156a5afbda1d947e82a0dc40302"
+                   },
+                   {
+                       "path":  "icon128.png",
+                       "sha256":  "9652bb2b5ec540634a359d2c88e1660aa9f1e49d3570294b6551ceeff50c584e"
+                   },
+                   {
+                       "path":  "LICENSE-KINDED.txt",
+                       "sha256":  "bd0429591142f11492732baf849eed92978ef33d2709942e61e2ed05f4230e51"
+                   }
+               ]
+}

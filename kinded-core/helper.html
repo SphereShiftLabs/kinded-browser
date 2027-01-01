@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Say it kinder</title><link rel="stylesheet" href="ui.css"></head>
+<body class="popup tool"><h1>Say it kinder</h1>
+<label for="draft">Your words</label>
+<textarea id="draft" rows="5" maxlength="1200"></textarea>
+<label for="voice">Voice <small id="voice-note"></small></label>
+<select id="voice"><option value="plain">Plain</option><option value="gentle">Gentle</option><option value="warm">Warm</option><option value="funny">Funny</option></select>
+<div class="actions"><button id="go">Say it kinder</button></div>
+<label for="out">Kinded suggestion</label>
+<textarea id="out" rows="5" readonly></textarea>
+<div class="actions"><button id="copy" class="secondary" disabled>Copy</button></div>
+<p id="result" role="status"></p>
+<p class="fine">Your draft is sent to Kinded’s helper (run by Google Gemini) only when you press the button, and is not saved. Free: 3 a day. Pro or the Builder badge: unlimited.</p>
+<script src="kinded.js"></script><script src="draft-page.js"></script><script src="helper.js"></script></body></html>

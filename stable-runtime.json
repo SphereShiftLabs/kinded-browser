@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "distribution": "Hibbiki/chromium-win64",
+  "version": "159.0.8154.59",
+  "release": "v159.0.8154.59-r1739869",
+  "published": "2026-12-10T13:11:34Z",
+  "archiveUrl": "https://github.com/Hibbiki/chromium-win64/releases/download/v159.0.8154.59-r1739869/chrome.7z",
+  "archiveSha256": "3727dc7b3a9f2829264d7ef4c6e312140ee9503027e7696f13d1d3cf2b00be97",
+  "executableSha256": "57abe4478bb6db1fe1d9c613ae9bb0bf250c2a856427fd66771f426675b10edf",
+  "channel": "stable",
+  "binary": "Chrome-bin/chrome.exe"
+}

@@ -1,0 +1,65 @@
+{
+  "sources": [
+    {
+      "cat": "porn",
+      "url": "https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/porn-nl.txt",
+      "sha256": "5e876678921406025032ac6fa9908cfce98216f6af0f7c0cd8e74a334b232dd4",
+      "license": "MIT (list header); repository Unlicense",
+      "attribution": "The Block List Project",
+      "modified": "2026-07-18 01:36:51 UTC"
+    },
+    {
+      "cat": "gambling",
+      "url": "https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/gambling-nl.txt",
+      "sha256": "25a78dfe5f68dded2f52e8c6eb711a6693750d8bc7bde750ecc6044b04c66888",
+      "license": "MIT (list header); repository Unlicense",
+      "attribution": "The Block List Project",
+      "modified": "2026-07-06 00:51:35 UTC"
+    },
+    {
+      "cat": "drugs",
+      "url": "https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/drugs-nl.txt",
+      "sha256": "5d129e455d107da1cefb899bcd6601ec96ac31fd7bdc58175f235799fb0fa462",
+      "license": "MIT (list header); repository Unlicense",
+      "attribution": "The Block List Project",
+      "modified": "2026-07-06 00:40:19 UTC"
+    }
+  ],
+  "rulesets": [
+    {
+      "id": "clean_porn",
+      "path": "shield-data/clean-porn.json",
+      "domains": 953197,
+      "rules": 976,
+      "sha256": "670800cfb97297a8da4cdfb03f2c6211b402e4832e8822b430f5d55115059bf5"
+    },
+    {
+      "id": "clean_gambling",
+      "path": "shield-data/clean-gambling.json",
+      "domains": 278856,
+      "rules": 297,
+      "sha256": "603d62527255a3a2e4a074dbaed13525d053b28470f2cc8f6cbd5aa0196a2e92"
+    },
+    {
+      "id": "clean_alcohol",
+      "path": "shield-data/clean-alcohol.json",
+      "domains": 17,
+      "rules": 24,
+      "sha256": "4dd08b3501238e42a3f7ef512b0e748cc8ddcaa83095a4869913199384a35dd8"
+    },
+    {
+      "id": "clean_tobacco",
+      "path": "shield-data/clean-tobacco.json",
+      "domains": 9,
+      "rules": 15,
+      "sha256": "6bbd6ad94d5316be02aa67866e6539182cf8b0b7036c80d1bc6fa2f620103ae8"
+    },
+    {
+      "id": "clean_drugs",
+      "path": "shield-data/clean-drugs.json",
+      "domains": 26025,
+      "rules": 43,
+      "sha256": "440ff55ed9bbbfcb7915c3dad77c846a6733b82643c5235ba7df81ae3325b309"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+/runtime/
+/node_modules/
+/profiles/
+/evidence-private/
+*.bak-*
+*.log
+*.pem
+*.key
+*.pfx
+*.p12
+*.crx
+.env
+.env.*
+**/Preferences
+**/Local State
+**/Cookies
+**/Login Data
+**/History
+**/Web Data
+
+# Browser profile databases and local account/secret material
+**/Secure Preferences*
+**/Network/
+**/Local Storage/
+**/Session Storage/
+**/IndexedDB/
+**/WebStorage/
+**/Sessions/
+**/Extensions/
+**/Cookies*
+**/Login Data*
+**/History*
+!kinded-core/history-core.js
+!kinded-core/history-import.js
+!history-smoke.cjs
+!history-core.test.cjs
+**/Web Data*
+**/Local State*
+**/Preferences*
+*.sqlite
+*.sqlite3
+*.db
+*.ldb
+*.jsonl
+*.env
+.npmrc
+*.pfx
+*.p12
+
+# Chromium generated unpacked-extension rule indexes
+/kinded-core-extension/_metadata/
+/signing-private/
+/dist/
+/kinded-core/_metadata/
+/installer/tools/rcedit-x64.exe

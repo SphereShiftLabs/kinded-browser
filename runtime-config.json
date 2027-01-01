@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "profileRelativePath": "Kinded/Chromium/Profile",
+  "runtimePin": "stable-runtime.json",
+  "liveSocialEnabled": false
+}
