@@ -1,8 +1,8 @@
-# Kinded Browser 0.6.16 for Windows
+# Kinded Browser 0.6.17 for Windows
 
-[Download the Windows x64 beta](https://github.com/SphereShiftLabs/kinded-browser/releases/download/v0.6.16/Kinded-Setup.exe) · [Release notes and checksums](https://github.com/SphereShiftLabs/kinded-browser/releases/tag/v0.6.16)
+[Download the Windows x64 beta](https://github.com/SphereShiftLabs/kinded-browser/releases/download/v0.6.17/Kinded-Setup.exe) · [Release notes and checksums](https://github.com/SphereShiftLabs/kinded-browser/releases/tag/v0.6.17)
 
-The installer includes Chromium 159.0.8154.59 and Kinded Core 0.6.16. The installer is unsigned. The release also includes a separately signed update notice. Use the release page for manual updates because this build still checks a previous distribution location.
+The installer includes Chromium 159.0.8154.59 and Kinded Core 0.6.17. The installer is unsigned. The release also includes a separately signed update notice. Install 0.6.17 manually if you have 0.6.16. From 0.6.17 onward, Kinded checks published Windows releases here, including betas, and verifies the signed notice before offering an update.
 
 ## What's in the source
 

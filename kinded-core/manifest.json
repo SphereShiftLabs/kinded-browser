@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Kinded — SphereShift Labs Beta",
-  "version": "0.6.16",
+  "version": "0.6.17",
   "incognito": "not_allowed",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqfZDiqHtbL68iYknJHlZ3kdQQjyPR3vN8sjHE/o0snGzjUKALQBYu1ZYkwJDmApRMVUb0FqZ3BrRH4c++tXk5QiRgaIA8i4QbcIsboy7rEUJVqaAYL8vj8ougpFdDqat2CPFXMVx38pW/qvzOcqZMVOHk0Rj0SdwxLABFdXJfS6wsO7/VpKnQDiNoxn7X1ahSzMja16gsFPaUjuGchaByXRCA68hgcntYpPX+85nh1sPu0tLXHMnosvVRLE+d4ba+6g0lAZtu4Llw/c/ciG4sPKDQAivNI57O+oJkE9+egFnyDjJMIfjPLw7uEEAFHHgFGky8Tpi3H2xjYcHNZmEmQIDAQAB",
   "description": "See kinder wording and filter supported discussions by Kinded comment marks. Phrase matching happens on your device.",

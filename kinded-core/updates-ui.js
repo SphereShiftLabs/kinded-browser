@@ -7,7 +7,7 @@
   const check=document.createElement('button'),link=document.createElement('a');
   check.textContent='Check for updates';check.className='secondary';
   link.textContent='Review the Windows release';
-  link.href='https://github.com/DrJoeTruax/kinded-browser-downloads/releases/latest';
+  const releases='https://github.com/SphereShiftLabs/kinded-browser/releases';
   link.target='_blank';link.rel='noopener noreferrer';
   note.append(heading,status,link);
   if(settings){note.append(check);settings.before(note);}
@@ -16,6 +16,7 @@
     const available=r?.status==='available'&&r.expires>Date.now();
     note.hidden=!settings&&!available;
     link.hidden=!available;
+    link.href=available ? releases+'/tag/v'+encodeURIComponent(r.version) : releases;
     status.textContent=available?'Kinded '+r.version+' is available with Chromium '+r.chromium+'. Close Kinded before installing.' :
       r?.status==='test'?'Local test build. Automatic update checks are off. Install new builds manually.':
       r?.status==='current'&&r.expires>Date.now()?'Up to date as of '+new Date(r.at).toLocaleString()+'.':

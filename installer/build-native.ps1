@@ -1,7 +1,9 @@
 param([string]$Work,[string]$Output,[switch]$Isolated)
 $ErrorActionPreference='Stop'
+$version=(Get-Content "$PSScriptRoot\..\kinded-core\manifest.json" -Raw | ConvertFrom-Json).version
+if($version -notmatch '^[0-9]+[.][0-9]+[.][0-9]+$'){throw 'Invalid version'}
 $base=Get-Content "$PSScriptRoot\Setup.cs" -Raw -Encoding utf8
-$gui=$base.Substring(0,$base.IndexOf('class Setup {')).Replace('APP_VERSION','0.6.16').Replace('RunProgress(Action work)','RunProgress(Action work,bool removing)').Replace('"Installing Kinded..."','removing?"Uninstalling Kinded…":"Installing Kinded…"').Replace('"Verifying package integrity','removing?"Removing the browser and keeping your profile.":"Verifying package integrity').Replace('dlg.Shown += async delegate {','bool done=false;dlg.FormClosing+=(s,e)=>{if(!done)e.Cancel=true;};dlg.Shown += async delegate {').Replace('finally { anim.Stop();','finally { done=true;anim.Stop();')
+$gui=$base.Substring(0,$base.IndexOf('class Setup {')).Replace('APP_VERSION',$version).Replace('RunProgress(Action work)','RunProgress(Action work,bool removing)').Replace('"Installing Kinded..."','removing?"Uninstalling Kinded…":"Installing Kinded…"').Replace('"Verifying package integrity','removing?"Removing the browser and keeping your profile.":"Verifying package integrity').Replace('dlg.Shown += async delegate {','bool done=false;dlg.FormClosing+=(s,e)=>{if(!done)e.Cancel=true;};dlg.Shown += async delegate {').Replace('finally { anim.Stop();','finally { done=true;anim.Stop();')
 $gui=$gui.Remove($gui.IndexOf('  public static DialogResult AskInstall'),$gui.IndexOf('  public static void ShowInfo')-$gui.IndexOf('  public static DialogResult AskInstall'))
 $code=Get-Content "$PSScriptRoot\Maintenance.cs" -Raw -Encoding utf8
 $opts=@('/nologo','/target:winexe','/platform:x64','/optimize+',"/win32icon:$Work\pkg\app\kinded.ico",'/reference:System.Windows.Forms.dll','/reference:System.Drawing.dll','/reference:System.Web.Extensions.dll','/reference:Microsoft.CSharp.dll','/reference:System.IO.Compression.dll')
@@ -19,7 +21,7 @@ $gui.Replace('Kinded Setup','Uninstall Kinded') | Set-Content "$dir\RemoveUI.cs"
 if($LASTEXITCODE){throw 'Removal compilation failed'}
 $overlay=Join-Path $Work 'welcome16'
 New-Item -ItemType Directory -Force "$overlay\app" | Out-Null
-(Get-Content "$PSScriptRoot\KindedLauncher.cs" -Raw -Encoding utf8).Replace('APP_VERSION','0.6.16') | Set-Content "$dir\Launcher.cs" -Encoding utf8BOM
+(Get-Content "$PSScriptRoot\KindedLauncher.cs" -Raw -Encoding utf8).Replace('APP_VERSION',$version) | Set-Content "$dir\Launcher.cs" -Encoding utf8BOM
 & $csc @opts "/out:$overlay\app\Kinded.exe" "$dir\Launcher.cs" "$PSScriptRoot\KindedIdentity.cs"
 if($LASTEXITCODE){throw 'Launcher compilation failed'}
 $inventory=@{}
@@ -27,7 +29,7 @@ foreach($line in Get-Content "$Work\rc14\SHA256SUMS.txt"){$inventory[$line.Subst
 $inventory['app\Kinded.exe']=(Get-FileHash "$overlay\app\Kinded.exe").Hash.ToLower()
 $dest="$overlay\app\kinded-core"
 New-Item -Type Directory -Force $dest|Out-Null
-foreach($name in 'manifest.json','release-key.json','kinded-start16.js','orbit.html','legacy-welcome.js','kinded-tab.svg','artificial-overlord.jpg','cleanup.html','cleanup.js','cleanup.css','solar-start.js','tour-route.js','newtab.js','lightbar-worker.js','onboard.html','onboard-port.js','welcome.html','welcome.css','welcome.js','sphereshift-opening.webm','live.html','live.js','lightbar-items.js','newtab-pulse.js','newtab.html','sidecar.js','worker.js'){
+foreach($name in 'manifest.json','release-key.json','updates.js','updates-ui.js','kinded-start16.js','orbit.html','legacy-welcome.js','kinded-tab.svg','artificial-overlord.jpg','cleanup.html','cleanup.js','cleanup.css','solar-start.js','tour-route.js','newtab.js','lightbar-worker.js','onboard.html','onboard-port.js','welcome.html','welcome.css','welcome.js','sphereshift-opening.webm','live.html','live.js','lightbar-items.js','newtab-pulse.js','newtab.html','sidecar.js','worker.js'){
   Copy-Item "$PSScriptRoot\..\kinded-core\$name" $dest -Force
   $inventory["app\kinded-core\$name"]=(Get-FileHash "$dest\$name").Hash.ToLower()
 }

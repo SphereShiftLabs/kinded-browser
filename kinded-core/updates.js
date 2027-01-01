@@ -20,7 +20,18 @@
     return {version:r.version,chromium:r.chromium,sha256:r.sha256,expires:r.expires,available:compare(r.version,current)>0};
   }
   if(typeof module!=='undefined'){module.exports={verify};return;}
-  const name='kinded-release-check', feed='https://github.com/DrJoeTruax/kinded-browser-downloads/releases/latest/download/Kinded-Windows.json';
+  const name='kinded-release-check', repo='SphereShiftLabs/kinded-browser';
+  // GitHub's latest endpoint omits beta releases. Use only complete Windows releases.
+  async function publishedVersion(signal) {
+    const listing=await fetch('https://api.github.com/repos/'+repo+'/releases?per_page=30',
+      {credentials:'omit',cache:'no-store',signal});
+    if(!listing.ok)throw Error('No release list');
+    const versions=(await listing.json()).filter(r=>!r.draft && /^v[0-9]+[.][0-9]+[.][0-9]+$/.test(r.tag_name) &&
+      ['Kinded-Setup.exe','Kinded-Windows.json'].every(name=>r.assets.some(a=>a.name===name&&a.state==='uploaded')))
+      .map(r=>r.tag_name.slice(1)).filter(valid).sort((a,b)=>compare(b,a));
+    if(!versions.length)throw Error('No Windows release');
+    return versions[0];
+  }
   let active;
   async function check(){
     const state={at:Date.now(),status:'unavailable'};
@@ -28,12 +39,16 @@
       const pin=await (await fetch(chrome.runtime.getURL('release-key.json'))).json();
       if(!pin)state.status='test';
       else {
-        const response=await fetch(feed,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(15000)});
+        const signal=AbortSignal.timeout(20000);
+        const version=await publishedVersion(signal);
+        const feed='https://github.com/'+repo+'/releases/download/v'+version+'/Kinded-Windows.json';
+        const response=await fetch(feed,{credentials:'omit',cache:'no-store',signal});
         if(!response.ok || !response.url.startsWith('https://'))throw Error('No feed');
         const raw=await response.text();if(raw.length>4096)throw Error('Notice too large');
         const engine=(await chrome.runtime.getPlatformInfo()).os==='win'?
           (await navigator.userAgentData.getHighEntropyValues(['fullVersionList'])).fullVersionList.find(b=>b.brand==='Chromium')?.version:null;
         const release=await verify(JSON.parse(raw),pin,chrome.runtime.getManifest().version,engine);
+        if(release.version!==version)throw Error('Release tag mismatch');
         Object.assign(state,release,{status:release.available?'available':'current'});
       }
     }catch{}
